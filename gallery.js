@@ -6,16 +6,16 @@ const projects = [
     description: "A point-of-sale web app that puts customer insights, purchase history, recommendations, and the active cart side by side. Following the redesign, the POS system moved from Strong Performer to Leader in Forrester’s POS evaluation."
   },
   {
-    title: "Self-Checkout",
-    category: "Retail kiosk experience",
-    cover: "./assets/self-checkout.webp",
-    description: "An in-store checkout flow that guides shoppers from scanning their first item to reviewing their order and paying."
-  },
-  {
     title: "Clienteling Agent",
     category: "Retail Gen-AI clienteling experience",
     cover: "./assets/clienteling-agent.webp",
     description: "A workspace for retail associates to manage client lists and follow-up tasks. Its generative AI clienteling agent uses client context to help associates draft more relevant outreach in less time."
+  },
+  {
+    title: "Self-Checkout",
+    category: "Retail kiosk experience",
+    cover: "./assets/self-checkout.webp",
+    description: "An in-store checkout flow that guides shoppers from scanning their first item to reviewing their order and paying."
   },
   {
     title: "Developer Hub",
