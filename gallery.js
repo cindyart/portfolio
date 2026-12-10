@@ -334,7 +334,12 @@ work.addEventListener("keydown", event => {
 });
 
 const pages = [work, document.querySelector("#index"), document.querySelector("#information")];
+const header = document.querySelector(".site-header");
 const navigation = document.querySelectorAll(".navigation a");
+function updateHeader() {
+  header.classList.toggle("is-scrolled", window.scrollY > 0);
+}
+
 function showPage() {
   const page = pages.find(section => "#" + section.id === location.hash) ?? work;
   pages.forEach(section => { section.hidden = section !== page; });
@@ -344,9 +349,11 @@ function showPage() {
   });
   if (page === work) measure();
   window.scrollTo(0, 0);
+  updateHeader();
 }
 
 window.addEventListener("hashchange", showPage);
+window.addEventListener("scroll", updateHeader, { passive: true });
 new ResizeObserver(measure).observe(gallery);
 updateSelection(Math.round(position));
 showPage();

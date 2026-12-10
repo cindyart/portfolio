@@ -35,6 +35,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
   z-index: 5;
   background: var(--background);
 }
+.site-header.is-scrolled {
+  background: transparent;
+  text-shadow: 0 1px 6px rgb(0 0 0 / .8);
+}
 
 .wordmark { justify-self: start; font-size: 23px; letter-spacing: -.075em; font-weight: 650; }
 .navigation { display: flex; align-items: center; gap: 33px; font-size: 13px; }
@@ -218,7 +222,7 @@ body:has(.about-page:not([hidden])) {
   min-height: 100dvh;
 }
 body:has(.about-page:not([hidden]))::before,
-body:has(.about-page:not([hidden])) .site-header::before {
+body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
   content: "";
   position: absolute;
   inset: 0 0 0 50%;
@@ -299,7 +303,7 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 720px) {
   :root { --header-height: 65px; }
   body:has(.about-page:not([hidden]))::before,
-  body:has(.about-page:not([hidden])) .site-header::before { content: none; }
+  body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before { content: none; }
   .about-layout {
     padding: 44px 0 0;
     grid-template-columns: 1fr;
