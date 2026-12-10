@@ -223,18 +223,15 @@ body:has(.about-page:not([hidden]))::before {
 }
 .about-page { position: relative; }
 .about-layout {
-  width: min(100%, 1280px);
   min-height: calc(100svh - var(--header-height));
-  margin-inline: auto;
-  padding: 44px var(--margin) 84px;
+  padding-block: 64px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  column-gap: clamp(44px, 8vw, 128px);
 }
 .about-photo {
   position: relative;
-  width: min(100%, 330px);
+  width: min(calc(100% - 2 * var(--margin)), 330px);
   justify-self: center;
   border-radius: 2px;
   overflow: hidden;
@@ -252,6 +249,7 @@ body:has(.about-page:not([hidden]))::before {
   height: auto;
 }
 .info-body {
+  margin-inline: clamp(30px, 4vw, 64px) var(--margin);
   max-width: 460px;
   font-size: clamp(15px, 1.25vw, 18px);
   line-height: 1.55;
@@ -302,8 +300,8 @@ body:has(dialog[open]) { overflow: hidden; }
     grid-template-rows: auto 1fr;
     row-gap: 28px;
   }
-  .about-photo { width: min(calc(100% - 2 * var(--margin)), 330px); }
   .info-body {
+    margin-inline: 0;
     max-width: none;
     align-self: stretch;
     padding: 16px max(calc(var(--margin) + 16px), calc((100% - 380px) / 2)) 84px;
