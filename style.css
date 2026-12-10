@@ -36,7 +36,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: var(--background);
 }
 .site-header.is-scrolled {
-  background: rgb(0 0 0 / 25%);
+  background: rgb(0 0 0 / 10%);
   text-shadow: 0 1px 6px rgb(0 0 0 / .8);
 }
 
