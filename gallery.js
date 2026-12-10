@@ -127,9 +127,15 @@ function measure() {
   const radiusX = baseRadiusX * scale;
   const rearHalfHeight = baseThumbnailWidth / (3.02 * (1 + thumbnailSizingDepth));
   const originalFeaturedWidth = Math.min(width * (compact ? .55 : .36), 520, (baseRadiusY - rearHalfHeight - 12) * 3.02) * scale;
-  const featuredWidth = Math.min(originalFeaturedWidth * 2, stageWidth - (compact ? 32 : 0));
+  const captionSpace = 154;
+  const topSpace = 16;
+  const featuredWidth = Math.min(
+    originalFeaturedWidth * 4,
+    stageWidth - (compact ? 16 : 0),
+    (height - captionSpace - topSpace) * 16 / 9
+  );
   const featuredHalfHeight = featuredWidth * 9 / 32;
-  const centerY = Math.min(height / 2, height - featuredHalfHeight - 154);
+  const centerY = Math.min(height / 2, height - featuredHalfHeight - captionSpace);
   layout = { centerX: stageWidth / 2, centerY, radiusX };
   gallery.style.setProperty("--thumbnail-width", thumbnailWidth + "px");
   gallery.style.setProperty("--featured-width", featuredWidth + "px");
