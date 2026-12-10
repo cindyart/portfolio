@@ -352,6 +352,7 @@ body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
   letter-spacing: -.045em;
 }
 .case-section div p, .case-workflow { margin: 0; line-height: 1.6; }
+.case-section div p + p { margin-top: .75em; }
 .case-workflow { padding-inline-start: 1.4em; }
 .case-workflow li { padding-inline-start: .25em; }
 .case-workflow li + li { margin-top: .65em; }
