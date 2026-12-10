@@ -3,7 +3,8 @@ const projects = [
     title: "Point of Sale",
     category: "Retail associate experience",
     cover: "./assets/point-of-sale.webp",
-    description: "A point-of-sale web app that puts customer insights, purchase history, recommendations, and the active cart side by side. Following the redesign, the POS system moved from Strong Performer to Leader in Forrester’s POS evaluation."
+    description: "A point-of-sale web app that helps store associates make personalized recommendations and manage checkout in the same workspace.",
+    hasCaseDetails: true
   },
   {
     title: "Clienteling Agent",
@@ -240,6 +241,7 @@ function openCase(index) {
   dialog.querySelector(".case-category").textContent = project.category;
   dialog.querySelector("#case-title").textContent = project.title;
   dialog.querySelector(".case-description").textContent = project.description;
+  dialog.querySelector(".case-details").hidden = !project.hasCaseDetails;
   const image = dialog.querySelector(".case-image");
   image.src = project.detailImage ?? project.cover;
   image.hidden = false;
