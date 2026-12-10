@@ -133,7 +133,7 @@ function measure() {
     originalFeaturedWidth * 4,
     stageWidth - (compact ? 16 : 0),
     (height - captionSpace - topSpace) * 16 / 9
-  );
+  ) * .9;
   const featuredHalfHeight = featuredWidth * 9 / 32;
   const centerY = Math.min(height / 2, height - featuredHalfHeight - captionSpace);
   layout = { centerX: stageWidth / 2, centerY, radiusX };
