@@ -321,6 +321,9 @@ body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
 .case-category { color: var(--muted); font-size: 12px; margin: 0; }
 .case-description { max-width: 480px; margin: 0 0 24px; }
 .case-image { height: auto; }
+.case-device-example { margin: clamp(28px, 4vw, 48px) 0 0; }
+.case-device-example a { display: block; }
+.case-device-example figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; }
 .case-details { padding-top: clamp(32px, 5vw, 60px); }
 .case-facts {
   display: grid;
