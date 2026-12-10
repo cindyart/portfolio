@@ -66,7 +66,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .gallery {
   position: absolute;
   inset: 0 0 72px;
-  width: 60vw;
+  width: 75vw;
   margin-inline: auto;
   cursor: grab;
   touch-action: none;
