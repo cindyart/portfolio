@@ -221,11 +221,12 @@ body:has(.about-page:not([hidden]))::before {
   z-index: -1;
   background: var(--about-grain) repeat #0c0c0c;
 }
+.about-page { position: relative; }
 .about-layout {
   width: min(100%, 1280px);
   min-height: calc(100svh - var(--header-height));
   margin-inline: auto;
-  padding: 44px var(--margin) 68px;
+  padding: 44px var(--margin) 84px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
@@ -262,6 +263,24 @@ body:has(.about-page:not([hidden]))::before {
   line-height: 1.17;
   letter-spacing: -.038em;
 }
+.about-contact {
+  position: absolute;
+  right: var(--margin);
+  bottom: 20px;
+  display: flex;
+  gap: 8px;
+}
+.about-contact a {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: box-shadow .22s ease;
+}
+.about-contact a:is(:hover, :focus-visible) { box-shadow: var(--hover-shadow); }
+.about-contact svg { width: 19px; height: 19px; fill: currentColor; }
 
 .case-dialog { width: min(900px, calc(100% - 32px)); max-height: calc(100% - 32px); border: none; padding: 0; border-radius: 12px; background: var(--surface); color: var(--ink); }
 .case-dialog::backdrop { background: rgb(0 0 0 / .64); backdrop-filter: blur(6px); }
@@ -287,7 +306,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .info-body {
     max-width: none;
     align-self: stretch;
-    padding: 16px max(calc(var(--margin) + 16px), calc((100% - 380px) / 2)) 64px;
+    padding: 16px max(calc(var(--margin) + 16px), calc((100% - 380px) / 2)) 84px;
     background: var(--about-grain) repeat #0c0c0c;
   }
   .wordmark { font-size: 20px; }
