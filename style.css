@@ -11,6 +11,7 @@
   font: 15px/1.4 "Inter", "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
   background: var(--background);
+  scroll-padding-top: var(--header-height);
   font-synthesis: none;
 }
 
@@ -25,12 +26,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .site-header {
   height: var(--header-height);
-  margin-inline: var(--margin);
+  padding-inline: var(--margin);
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 5;
+  background: var(--background);
 }
 
 .wordmark { justify-self: start; font-size: 23px; letter-spacing: -.075em; font-weight: 650; }
@@ -214,7 +217,8 @@ body:has(.about-page:not([hidden])) {
   isolation: isolate;
   min-height: 100dvh;
 }
-body:has(.about-page:not([hidden]))::before {
+body:has(.about-page:not([hidden]))::before,
+body:has(.about-page:not([hidden])) .site-header::before {
   content: "";
   position: absolute;
   inset: 0 0 0 50%;
@@ -294,7 +298,8 @@ body:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width: 720px) {
   :root { --header-height: 65px; }
-  body:has(.about-page:not([hidden]))::before { content: none; }
+  body:has(.about-page:not([hidden]))::before,
+  body:has(.about-page:not([hidden])) .site-header::before { content: none; }
   .about-layout {
     padding: 44px 0 0;
     grid-template-columns: 1fr;
