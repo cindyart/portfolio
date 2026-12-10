@@ -246,6 +246,7 @@ function openCase(index) {
   image.src = project.detailImage ?? project.cover;
   image.hidden = false;
   image.alt = project.title + " interface";
+  dialog.classList.remove("is-expanded");
   dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -254,6 +255,11 @@ previous.addEventListener("click", () => turnTo(Math.round(target) - 1));
 next.addEventListener("click", () => turnTo(Math.round(target) + 1));
 featured.addEventListener("click", () => openCase(selected));
 viewCase.addEventListener("click", () => openCase(selected));
+dialog.addEventListener("scroll", () => {
+  if (dialog.open && dialog.scrollTop > 0) {
+    dialog.classList.add("is-expanded");
+  }
+}, { passive: true });
 dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
 });
