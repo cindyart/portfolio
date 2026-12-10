@@ -114,7 +114,8 @@ const cards = projects.map((project, index) => {
 });
 
 function measure() {
-  const { clientWidth: width, clientHeight: height } = gallery;
+  const width = work.clientWidth;
+  const height = gallery.clientHeight;
   if (!width || !height) return;
   const stageWidth = stage.clientWidth;
   const compact = width <= 720;

@@ -66,6 +66,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .gallery {
   position: absolute;
   inset: 0 0 72px;
+  width: 60vw;
+  margin-inline: auto;
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -73,7 +75,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .gallery:focus-visible { outline-offset: -4px; }
 .gallery.dragging, .gallery.dragging button { cursor: grabbing; }
-.gallery-stage { position: absolute; inset: 0; width: 60%; margin-inline: auto; pointer-events: none; }
+.gallery-stage { position: absolute; inset: 0; pointer-events: none; }
 .cards { position: absolute; inset: 0; pointer-events: none; }
 .card {
   position: absolute;
@@ -326,8 +328,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .wordmark { font-size: 20px; }
   .navigation { gap: clamp(12px, 3vw, 25px); font-size: 12px; }
   .work { min-height: 575px; }
-  .gallery { bottom: 60px; }
-  .gallery-stage { width: 100%; }
+  .gallery { bottom: 60px; width: 100%; }
   .work-footer { height: 59px; }
   .project-pagination button { padding-inline: 3px; }
   .project-pagination button::after { width: 8px; }
