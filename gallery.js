@@ -12,7 +12,8 @@ const projects = [
     category: "Retail Gen-AI clienteling experience",
     cover: "./assets/clienteling-agent.webp",
     description: "A workspace for retail associates to manage client lists and follow-up tasks. Its generative AI clienteling agent uses client context to help associates draft more relevant outreach in less time.",
-    caseDetails: "clienteling-agent"
+    caseDetails: "clienteling-agent",
+    demoSource: "./assets/clienteling-agent-demo.enc"
   },
   {
     title: "Self-Checkout",

@@ -379,7 +379,7 @@ body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
 .private-demo video {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: auto 16 / 9;
   border-radius: 2px;
   background: var(--background);
 }
