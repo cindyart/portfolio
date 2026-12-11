@@ -296,7 +296,7 @@ demoForm.addEventListener("submit", async event => {
   demoStatus.textContent = "Unlocking…";
 
   try {
-    const response = await fetch("./assets/point-of-sale-demo.enc?v=2", { signal: request.signal });
+    const response = await fetch("./assets/point-of-sale-demo.enc?v=3", { signal: request.signal });
     if (!response.ok) throw new Error("Could not load encrypted video");
     // The file stores a 16-byte salt and 12-byte IV before the authenticated ciphertext.
     const payload = await response.arrayBuffer();
