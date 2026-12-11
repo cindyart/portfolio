@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Lato";
+  src: url("./assets/fonts/lato-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --background: #f4f3ed;
@@ -42,7 +50,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
   text-shadow: 0 1px 6px var(--background), 0 0 3px var(--background);
 }
 
-.wordmark { justify-self: start; font-size: 23px; letter-spacing: -.075em; font-weight: 650; }
+.wordmark {
+  justify-self: start;
+  font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+  font-size: 23px;
+  letter-spacing: -.075em;
+  font-weight: 700;
+}
 .navigation { display: flex; align-items: center; gap: 33px; font-size: 13px; }
 .navigation a { position: relative; color: var(--muted); padding-block: 8px; }
 .navigation a:hover, .navigation [aria-current] { color: var(--ink); }
