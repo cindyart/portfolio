@@ -42,7 +42,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   text-shadow: 0 1px 6px var(--background), 0 0 3px var(--background);
 }
 
-.wordmark { display: block; justify-self: start; }
+.wordmark { display: block; justify-self: start; translate: -8px 4px; }
 .wordmark img { display: block; width: 62px; height: auto; }
 .navigation { display: flex; align-items: center; gap: 33px; font-size: 13px; }
 .navigation a { position: relative; color: var(--muted); padding-block: 8px; }
