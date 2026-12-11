@@ -329,7 +329,7 @@ body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
 .case-details { padding-top: clamp(32px, 5vw, 60px); }
 .case-facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
   border-block: 1px solid var(--line-soft);
   padding: 22px 0;
