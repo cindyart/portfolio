@@ -24,12 +24,6 @@ const projects = [
     demoSource: "./assets/self-checkout-demo.enc"
   },
   {
-    title: "Developer Hub",
-    category: "Developer documentation & API discovery",
-    cover: "./assets/developer-hub.webp",
-    description: "A documentation hub for developers, with quick access to tutorials, integration guides, featured APIs, and AI Assist."
-  },
-  {
     title: "Eat Well",
     category: "Nutrition & grocery shopping · iOS prototype",
     cover: "./assets/eat-well.avif",
@@ -42,6 +36,12 @@ const projects = [
     cover: "./assets/partner-portal.webp?v=2",
     detailImage: "./assets/partner-portal-full.webp?v=2",
     description: "A website redesign for Manhattan’s Partner Portal that brings tier performance, quick actions, program updates, and upcoming events into one dashboard."
+  },
+  {
+    title: "Developer Hub",
+    category: "Developer documentation & API discovery",
+    cover: "./assets/developer-hub.webp",
+    description: "A documentation hub for developers, with quick access to tutorials, integration guides, featured APIs, and AI Assist."
   }
 ];
 
