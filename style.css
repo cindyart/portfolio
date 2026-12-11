@@ -465,6 +465,16 @@ body:has(dialog[open]) { overflow: hidden; }
   .index-name { font-size: 19px; }
 }
 
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --corgi-cursor: url("./assets/corgi-cursor.png") 4 2;
+    cursor: var(--corgi-cursor), auto;
+  }
+  a[href], button:enabled { cursor: var(--corgi-cursor), pointer; }
+  .gallery { cursor: var(--corgi-cursor), grab; }
+  input, textarea { cursor: text; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
 }
