@@ -467,7 +467,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
 @media (hover: hover) and (pointer: fine) {
   :root {
-    --corgi-cursor: url("./assets/corgi-cursor.png?v=photo") 6 1;
+    --corgi-cursor: url("./assets/corgi-cursor.png?v=photo-2") 6 1;
     cursor: var(--corgi-cursor), auto;
   }
   a[href], button:enabled { cursor: var(--corgi-cursor), pointer; }
