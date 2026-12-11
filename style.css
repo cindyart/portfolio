@@ -270,8 +270,10 @@ body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
 }
 .info-body p { margin: 0; }
 .info-body p + p { margin-top: 16px; }
-.about-intro {
+.about-title {
+  margin: 0 0 16px;
   font-size: clamp(26px, 2.7vw, 39px);
+  font-weight: 500;
   line-height: 1.17;
   letter-spacing: -.038em;
 }
