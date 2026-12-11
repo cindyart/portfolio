@@ -1,11 +1,13 @@
 :root {
-  color-scheme: dark;
-  --background: #000;
-  --surface: #141414;
-  --ink: #f1f1f1;
-  --muted: #a3a3a3;
-  --line: #505050;
-  --hover-shadow: 0 0 0 1px rgb(255 255 255 / .2), 0 12px 30px -9px rgb(255 255 255 / .2);
+  color-scheme: light;
+  --background: #f4f3ed;
+  --surface: #fffefa;
+  --ink: #22221f;
+  --muted: #5c5d56;
+  --line: #86857b;
+  --line-soft: rgb(34 34 31 / .16);
+  --about-background: #ebeae3;
+  --hover-shadow: 0 0 0 1px rgb(34 34 31 / .20), 0 12px 30px -9px rgb(34 34 31 / .28);
   --margin: clamp(24px, 4.16vw, 72px);
   --header-height: 74px;
   font: 15px/1.4 "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -36,8 +38,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: var(--background);
 }
 .site-header.is-scrolled {
-  background: rgb(0 0 0 / 10%);
-  text-shadow: 0 1px 6px rgb(0 0 0 / .8);
+  background: color-mix(in srgb, var(--background) 10%, transparent);
+  text-shadow: 0 1px 6px var(--background), 0 0 3px var(--background);
 }
 
 .wordmark { justify-self: start; font-size: 23px; letter-spacing: -.075em; font-weight: 650; }
@@ -89,11 +91,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   translate: -50% -50%;
   background: var(--surface);
   pointer-events: auto;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / .10);
+  box-shadow: 0 0 0 1px var(--line-soft);
   transition: box-shadow .22s ease;
   filter: brightness(var(--thumbnail-light, 1));
 }
-.card[aria-current="true"] { outline: 1px solid rgb(255 255 255 / .38); outline-offset: 5px; pointer-events: none; }
+.card[aria-current="true"] { outline: 1px solid rgb(34 34 31 / .38); outline-offset: 5px; pointer-events: none; }
 .card:focus-visible { z-index: 80 !important; }
 .card:hover, .card:focus-visible { box-shadow: var(--hover-shadow); }
 .featured-project {
@@ -110,11 +112,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   border-radius: 2px;
   padding: 0;
   background: var(--surface);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 12px 36px -12px rgb(255 255 255 / .10);
+  box-shadow: 0 0 0 1px var(--line-soft), 0 12px 36px -12px rgb(34 34 31 / .22);
   transition: box-shadow .22s ease;
 }
 .featured-project:hover, .featured-project:focus-visible {
-  box-shadow: 0 0 0 1px rgb(255 255 255 / .23), 0 18px 48px -12px rgb(255 255 255 / .22);
+  box-shadow: 0 0 0 1px rgb(34 34 31 / .23), 0 18px 48px -12px rgb(34 34 31 / .34);
 }
 .featured-project .project-artwork {
   position: absolute;
@@ -207,7 +209,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   place-items: center;
 }
 .arrow-controls svg { width: 24px; height: 24px; fill: currentColor; transition: filter .22s ease; }
-.arrow-controls button:is(:hover, :focus-visible):enabled svg { filter: drop-shadow(0 4px 5px rgb(255 255 255 / .30)); }
+.arrow-controls button:is(:hover, :focus-visible):enabled svg { filter: drop-shadow(0 4px 5px rgb(34 34 31 / .26)); }
 .arrow-controls button:disabled { opacity: .36; }
 
 .secondary { margin: 0 var(--margin); padding: clamp(48px, 8vw, 116px) 0; }
@@ -218,7 +220,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .index-name { display: block; margin-top: 9px; font-size: 23px; letter-spacing: -.055em; }
 .index-meta { color: var(--muted); font-size: 12px; }
 body:has(.about-page:not([hidden])) {
-  --about-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176' viewBox='0 0 176 176'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cg opacity='.23'%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/g%3E%3C/svg%3E");
+  --about-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176' viewBox='0 0 176 176'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cg opacity='.11'%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/g%3E%3C/svg%3E");
   position: relative;
   isolation: isolate;
   min-height: 100dvh;
@@ -229,7 +231,7 @@ body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
   position: absolute;
   inset: 0 0 0 50%;
   z-index: -1;
-  background: var(--about-grain) repeat #0c0c0c;
+  background: var(--about-grain) repeat var(--about-background);
 }
 .about-page { position: relative; }
 .about-layout {
@@ -313,7 +315,7 @@ body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
   max-height: 100dvh;
   border-radius: 0;
 }
-.case-dialog::backdrop { background: rgb(0 0 0 / .64); backdrop-filter: blur(6px); }
+.case-dialog::backdrop { background: rgb(34 34 31 / .34); backdrop-filter: blur(6px); }
 .case-content { max-width: 900px; margin-inline: auto; padding: clamp(22px, 5vw, 65px); }
 .case-content form { position: sticky; top: 16px; height: 0; text-align: right; z-index: 1; }
 .close-case { border: 1px solid var(--line); border-radius: 50%; background: var(--surface); width: 38px; height: 38px; font-size: 24px; line-height: 1; }
@@ -329,7 +331,7 @@ body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  border-block: 1px solid rgb(255 255 255 / .15);
+  border-block: 1px solid var(--line-soft);
   padding: 22px 0;
   margin: 0;
 }
@@ -340,7 +342,7 @@ body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
   grid-template-columns: 1fr 3fr;
   gap: 24px;
   padding: clamp(28px, 4vw, 48px) 0;
-  border-bottom: 1px solid rgb(255 255 255 / .15);
+  border-bottom: 1px solid var(--line-soft);
 }
 .case-section:last-child { border-bottom: 0; padding-bottom: 0; }
 .case-section-label { margin: 6px 0 0; }
@@ -380,7 +382,7 @@ body:has(dialog[open]) { overflow: hidden; }
     grid-template-rows: 1fr auto;
     align-self: stretch;
     gap: 20px;
-    background: var(--about-grain) repeat #0c0c0c;
+    background: var(--about-grain) repeat var(--about-background);
   }
   .info-body {
     margin-inline: 0;
