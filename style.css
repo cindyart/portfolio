@@ -359,6 +359,19 @@ body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
 .case-workflow li { padding-inline-start: .25em; }
 .case-workflow li + li { margin-top: .65em; }
 .case-workflow strong { font-weight: 600; }
+.case-demo {
+  margin: 0;
+  padding-block: clamp(28px, 4vw, 48px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.case-demo figcaption { margin-bottom: 12px; color: var(--muted); font-size: 12px; }
+.case-demo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 2px;
+  background: var(--background);
+}
 body:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width: 540px) {

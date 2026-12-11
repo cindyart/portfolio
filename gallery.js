@@ -263,6 +263,9 @@ dialog.addEventListener("scroll", () => {
 dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
 });
+dialog.addEventListener("close", () => {
+  dialog.querySelector("video").pause();
+});
 
 gallery.addEventListener("pointerdown", event => {
   if (!event.isPrimary || event.button !== 0) return;
