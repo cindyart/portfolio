@@ -37,8 +37,8 @@ const projects = [
   {
     title: "Partner Portal",
     category: "Enterprise web experience",
-    cover: "./assets/partner-portal.webp",
-    detailImage: "./assets/partner-portal-full.webp",
+    cover: "./assets/partner-portal.webp?v=2",
+    detailImage: "./assets/partner-portal-full.webp?v=2",
     description: "A partner dashboard that brings tier performance, quick actions, program updates, and upcoming events into one place."
   }
 ];
