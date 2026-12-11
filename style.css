@@ -294,6 +294,7 @@ body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
 .about-contact svg { width: 19px; height: 19px; fill: currentColor; }
 
 .case-dialog {
+  --case-padding: clamp(22px, 5vw, 65px);
   width: min(900px, calc(100vw - 32px));
   min-height: 0;
   max-width: 100vw;
@@ -316,9 +317,27 @@ body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
   border-radius: 0;
 }
 .case-dialog::backdrop { background: rgb(34 34 31 / .34); backdrop-filter: blur(6px); }
-.case-content { max-width: 900px; margin-inline: auto; padding: clamp(22px, 5vw, 65px); }
-.case-content > form { position: sticky; top: 16px; height: 0; text-align: right; z-index: 1; }
-.close-case { border: 1px solid var(--line); border-radius: 50%; background: var(--surface); width: 38px; height: 38px; font-size: 24px; line-height: 1; }
+.case-content { max-width: 900px; margin-inline: auto; padding: var(--case-padding); }
+.case-close-form { position: sticky; top: 0; height: 0; z-index: 1; }
+.close-case {
+  position: absolute;
+  top: var(--case-padding);
+  right: var(--case-padding);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  width: 38px;
+  height: 38px;
+  font-size: 24px;
+  line-height: 1;
+  transition: top 280ms cubic-bezier(.2, .75, .25, 1),
+    right 280ms cubic-bezier(.2, .75, .25, 1), box-shadow 280ms ease-out;
+}
+.case-dialog.is-expanded .close-case {
+  top: max(20px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  box-shadow: 0 5px 16px rgb(34 34 31 / .22);
+}
 .case-content h2 { margin: 4px 48px 12px 0; font-weight: 500; line-height: 1; letter-spacing: -.08em; font-size: clamp(42px, 7vw, 84px); }
 .case-category { color: var(--muted); font-size: 12px; margin: 0; }
 .case-description { max-width: 480px; margin: 0 0 24px; }
