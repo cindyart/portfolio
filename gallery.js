@@ -41,7 +41,7 @@ const projects = [
     category: "Enterprise web experience",
     cover: "./assets/partner-portal.webp?v=2",
     detailImage: "./assets/partner-portal-full.webp?v=2",
-    description: "A partner dashboard that brings tier performance, quick actions, program updates, and upcoming events into one place."
+    description: "A website redesign for Manhattan’s Partner Portal that brings tier performance, quick actions, program updates, and upcoming events into one dashboard."
   }
 ];
 
