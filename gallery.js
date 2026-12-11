@@ -4,13 +4,15 @@ const projects = [
     category: "Retail associate experience",
     cover: "./assets/point-of-sale.webp",
     description: "A point-of-sale web app that helps store associates make personalized recommendations and manage checkout in the same workspace.",
-    hasCaseDetails: true
+    caseDetails: "point-of-sale",
+    demoSource: "./assets/point-of-sale-demo.enc?v=3"
   },
   {
     title: "Clienteling Agent",
     category: "Retail Gen-AI clienteling experience",
     cover: "./assets/clienteling-agent.webp",
-    description: "A workspace for retail associates to manage client lists and follow-up tasks. Its generative AI clienteling agent uses client context to help associates draft more relevant outreach in less time."
+    description: "A workspace for retail associates to manage client lists and follow-up tasks. Its generative AI clienteling agent uses client context to help associates draft more relevant outreach in less time.",
+    caseDetails: "clienteling-agent"
   },
   {
     title: "Self-Checkout",
@@ -48,11 +50,15 @@ const next = document.querySelector("#next");
 const viewCase = document.querySelector(".view-case");
 const projectList = document.querySelector(".project-list");
 const dialog = document.querySelector(".case-dialog");
-const demoForm = dialog.querySelector(".private-demo-form");
+const caseDetails = dialog.querySelector(".case-details");
+const caseStories = caseDetails.querySelectorAll("[data-case-details]");
+const demoSection = dialog.querySelector(".private-demo");
+const demoForm = demoSection.querySelector(".private-demo-form");
 const demoPassword = demoForm.querySelector("input");
 const demoButton = demoForm.querySelector("button");
 const demoStatus = demoForm.querySelector("[role='status']");
-const demoVideo = dialog.querySelector(".private-demo video");
+const demoVideo = demoSection.querySelector("video");
+let demoSource;
 let demoRequest;
 let demoUrl;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -248,7 +254,12 @@ function openCase(index) {
   dialog.querySelector(".case-category").textContent = project.category;
   dialog.querySelector("#case-title").textContent = project.title;
   dialog.querySelector(".case-description").textContent = project.description;
-  dialog.querySelector(".case-details").hidden = !project.hasCaseDetails;
+  caseDetails.hidden = !project.caseDetails;
+  for (const story of caseStories) {
+    story.hidden = story.dataset.caseDetails !== project.caseDetails;
+  }
+  demoSource = project.demoSource;
+  demoSection.hidden = !demoSource;
   const image = dialog.querySelector(".case-image");
   image.src = project.detailImage ?? project.cover;
   image.hidden = false;
@@ -288,7 +299,7 @@ dialog.addEventListener("close", () => {
 
 demoForm.addEventListener("submit", async event => {
   event.preventDefault();
-  if (demoButton.disabled) return;
+  if (demoButton.disabled || !demoSource) return;
   const request = new AbortController();
   demoRequest = request;
   const password = demoPassword.value;
@@ -296,7 +307,7 @@ demoForm.addEventListener("submit", async event => {
   demoStatus.textContent = "Unlocking…";
 
   try {
-    const response = await fetch("./assets/point-of-sale-demo.enc?v=3", { signal: request.signal });
+    const response = await fetch(demoSource, { signal: request.signal });
     if (!response.ok) throw new Error("Could not load encrypted video");
     // The file stores a 16-byte salt and 12-byte IV before the authenticated ciphertext.
     const payload = await response.arrayBuffer();

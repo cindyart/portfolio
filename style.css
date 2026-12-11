@@ -359,6 +359,10 @@ body:has(.about-page:not([hidden])) .site-header:not(.is-scrolled)::before {
 .case-workflow li { padding-inline-start: .25em; }
 .case-workflow li + li { margin-top: .65em; }
 .case-workflow strong { font-weight: 600; }
+.private-demo {
+  margin-top: clamp(28px, 4vw, 48px);
+  border-top: 1px solid var(--line-soft);
+}
 .private-demo-form label { display: block; margin-bottom: 10px; }
 .private-demo-controls { display: flex; flex-wrap: wrap; gap: 8px; }
 .private-demo-controls input,
