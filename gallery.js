@@ -290,6 +290,7 @@ dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
 });
 dialog.addEventListener("close", () => {
+  for (const video of caseDetails.querySelectorAll(".case-study-media video")) video.pause();
   demoRequest?.abort();
   demoForm.reset();
   demoForm.hidden = false;
