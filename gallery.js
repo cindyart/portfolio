@@ -19,7 +19,9 @@ const projects = [
     title: "Self-Checkout",
     category: "Retail kiosk experience",
     cover: "./assets/self-checkout.webp",
-    description: "An in-store checkout flow that guides shoppers from scanning their first item to reviewing their order and paying."
+    description: "An in-store checkout experience that guides shoppers from their first scan through payment and receipt selection.",
+    caseDetails: "self-checkout",
+    demoSource: "./assets/self-checkout-demo.enc"
   },
   {
     title: "Developer Hub",
