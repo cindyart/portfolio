@@ -48,6 +48,13 @@ const next = document.querySelector("#next");
 const viewCase = document.querySelector(".view-case");
 const projectList = document.querySelector(".project-list");
 const dialog = document.querySelector(".case-dialog");
+const demoForm = dialog.querySelector(".private-demo-form");
+const demoPassword = demoForm.querySelector("input");
+const demoButton = demoForm.querySelector("button");
+const demoStatus = demoForm.querySelector("[role='status']");
+const demoVideo = dialog.querySelector(".private-demo video");
+let demoRequest;
+let demoUrl;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const projectCount = projects.length;
 const anglePerProject = 2 * Math.PI / projectCount;
@@ -264,7 +271,66 @@ dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
 });
 dialog.addEventListener("close", () => {
-  dialog.querySelector("video").pause();
+  demoRequest?.abort();
+  demoForm.reset();
+  demoForm.hidden = false;
+  demoButton.disabled = false;
+  demoStatus.textContent = "";
+  if (demoUrl) {
+    demoVideo.pause();
+    demoVideo.hidden = true;
+    demoVideo.removeAttribute("src");
+    demoVideo.load();
+    URL.revokeObjectURL(demoUrl);
+    demoUrl = undefined;
+  }
+});
+
+demoForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (demoButton.disabled) return;
+  const request = new AbortController();
+  demoRequest = request;
+  const password = demoPassword.value;
+  demoButton.disabled = true;
+  demoStatus.textContent = "Unlocking…";
+
+  try {
+    const response = await fetch("./assets/point-of-sale-demo.enc", { signal: request.signal });
+    if (!response.ok) throw new Error("Could not load encrypted video");
+    // The file stores a 16-byte salt and 12-byte IV before the authenticated ciphertext.
+    const payload = await response.arrayBuffer();
+    const material = await crypto.subtle.importKey(
+      "raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]
+    );
+    const key = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: payload.slice(0, 16), iterations: 600_000, hash: "SHA-256" },
+      material, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
+    );
+    const video = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: payload.slice(16, 28) }, key, payload.slice(28)
+    );
+    if (request.signal.aborted || !dialog.open) return;
+    demoUrl = URL.createObjectURL(new Blob([video], { type: "video/mp4" }));
+    demoVideo.src = demoUrl;
+    demoVideo.hidden = false;
+    demoForm.reset();
+    demoStatus.textContent = "";
+    demoForm.hidden = true;
+    demoVideo.focus();
+  } catch (error) {
+    if (!request.signal.aborted) {
+      demoStatus.textContent = error.name === "OperationError"
+        ? "Incorrect password. Please try again."
+        : "The video could not be loaded. Please try again.";
+      demoPassword.focus();
+    }
+  } finally {
+    if (demoRequest === request) {
+      demoButton.disabled = false;
+      demoRequest = undefined;
+    }
+  }
 });
 
 gallery.addEventListener("pointerdown", event => {

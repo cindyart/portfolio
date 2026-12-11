@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4f3ed">
   <meta name="description" content="YUQING GUO, senior product designer. Selected work in interaction and digital product design.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./style.css?v=pos-demo">
+  <link rel="stylesheet" href="./style.css?v=private-demo">
   <title>YUQING GUO — Product Design</title>
 </head>
 <body>
@@ -130,14 +130,6 @@
           </div>
         </section>
 
-        <figure class="case-demo">
-          <figcaption id="pos-demo-caption">Point of Sale demo</figcaption>
-          <video controls playsinline preload="none" poster="./assets/point-of-sale-demo-poster.webp" aria-labelledby="pos-demo-caption">
-            <source src="./assets/point-of-sale-demo.mp4" type="video/mp4">
-            <a href="./assets/point-of-sale-demo.mp4">Download the Point of Sale demo</a>
-          </video>
-        </figure>
-
         <section class="case-section">
           <p class="case-section-label">Design approach</p>
           <div>
@@ -155,9 +147,25 @@
             <p>Following the redesign, the POS system moved from Strong Performer to Leader in Forrester’s POS evaluation.</p>
           </div>
         </section>
+
+        <section class="case-section private-demo" aria-labelledby="private-demo-title">
+          <p class="case-section-label">Password protected</p>
+          <div>
+            <h3 id="private-demo-title">Point of Sale demo</h3>
+            <form class="private-demo-form" method="dialog">
+              <label for="private-demo-password">Enter the password to watch the demo.</label>
+              <div class="private-demo-controls">
+                <input id="private-demo-password" type="password" required autocomplete="off" aria-describedby="private-demo-status">
+                <button type="submit">Unlock video</button>
+              </div>
+              <p id="private-demo-status" role="status"></p>
+            </form>
+            <video controls playsinline preload="none" aria-labelledby="private-demo-title" hidden></video>
+          </div>
+        </section>
       </div>
     </article>
   </dialog>
-  <script src="./gallery.js?v=pos-demo" type="module"></script>
+  <script src="./gallery.js?v=private-demo" type="module"></script>
 </body>
 </html>
