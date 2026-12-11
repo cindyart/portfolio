@@ -28,6 +28,13 @@ const projects = [
     description: "A documentation hub for developers, with quick access to tutorials, integration guides, featured APIs, and AI Assist."
   },
   {
+    title: "Eat Well",
+    category: "Nutrition & grocery shopping · iOS prototype",
+    cover: "./assets/eat-well.avif",
+    description: "An iOS concept that helps people with dietary restrictions look up nutrition information, scan grocery products, and build personalized shopping lists.",
+    caseDetails: "eat-well"
+  },
+  {
     title: "Partner Portal",
     category: "Enterprise web experience",
     cover: "./assets/partner-portal.webp",
